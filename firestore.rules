@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow read/write access to all documents for development purposes.
+    // WARNING: This is insecure and should only be used during a hackathon/development.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
